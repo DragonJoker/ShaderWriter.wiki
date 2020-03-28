@@ -24,7 +24,7 @@ writing code inside a C++ loop, that will come unrolled in shader code:
     {
         for ( auto i = 0; i < count; ++i )
         {
-            CASE( writer, Int( i ) )
+            CASE( Int( i ) )
             {
                 result = somethingThatNeedsUniformAccess[Int( i )];
                 writer.caseBreakStmt();
