@@ -7,16 +7,18 @@ matched with the corresponding control statement end macro (`FI`, `ROF`,
 `HCTIWS`...).
 
 Example:
-
+```cpp
     FOR( writer, Int, i, 0_i, i < count, ++i )
     {
         // i is an Int variable you can use inside the loop block
     }
     ROF;
+```
 
 They can have nice interactions with C++ control statements, like
 writing code inside a C++ loop, that will come unrolled in shader code:
 
+```cpp
     SWITCH( writer, value )
     {
         for ( auto i = 0; i < count; ++i )
@@ -30,10 +32,12 @@ writing code inside a C++ loop, that will come unrolled in shader code:
         }
     }
     HCTIWS;
+```
 
 This thing will result in the following GLSL code (with `count` being
 3):
 
+```glsl
     switch ( value )
     {
         case 0:
@@ -46,3 +50,4 @@ This thing will result in the following GLSL code (with `count` being
             result = somethingThatNeedsUniformAccess[2];
             break;
     }
+```
