@@ -37,9 +37,9 @@ sdw::Ubo hdrConfig{ writer
     , "HdrConfig" // name
     , 1u          // binding
     , 0u };       // set
-auto uboExposure = hdrConfig.declMember< Float >( "uboExposure" );\
-auto uboGamma = hdrConfig.declMember< Float >( "uboGamma" );\
-hdrConfig.end()
+auto uboExposure = hdrConfig.declMember< Float >( "uboExposure" );
+auto uboGamma = hdrConfig.declMember< Float >( "uboGamma" );
+hdrConfig.end();
 
 // Shader outputs
 auto fragOutput = writer.declOutput< Vec4 >( "fragOutput"
