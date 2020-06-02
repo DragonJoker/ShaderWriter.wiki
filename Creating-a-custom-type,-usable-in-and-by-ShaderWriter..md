@@ -1,3 +1,4 @@
+### Introduction  
 ShaderWriter allows you to create your own types, to use in UBO or SSBO.  
 Doing so is not that complex, but a few things need to be done.  
   
@@ -16,6 +17,7 @@ layout(binding = 0, std140) uniform LightUbo
 };
 ```
   
+### Custom type creation  
 The first step is the creation of the custom light type.  
 As it is meant to be used as an instance of a shader structure, and to be usable by ShaderWriter, a few things are necessary:  
 - It must extend `sdw::StructInstance`. 
@@ -106,6 +108,7 @@ Hence we need to check that the struct members don't exist before trying to decl
   
 That's all for the structure creation.  
   
+### Use inside an UBO  
 Now, we want to use it as an array member of an UBO.  
 To do that, we'll simply use sdw::Ubo, and add our structure to it:  
   
