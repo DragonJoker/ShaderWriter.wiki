@@ -1,0 +1,120 @@
+ShaderWriter allows you to create your own types, to use in UBO or SSBO.  
+Doing so is not that complex, but a few things need to be done.  
+  
+Let's say we want to create a `Light` custom type holding, say, a color and an intensity.  
+The GLSL code for such a light, and its use as an array inside an UBO would look like this: 
+  
+```glsl
+struct Light
+{
+    vec3 color;
+    float intensity;
+};
+layout(binding = 0, std140) uniform LightUbo
+{
+    Light lights[];
+};
+```
+  
+The first step is the creation of the custom light type.  
+As it is meant to be used as an instance of a shader structure, and to be usable by ShaderWriter, a few things are necessary:  
+- It must extend `sdw::StructInstance`. 
+- It's constructor must be in the form `MyClass( ast::Shader * shader, ast::expr::ExprPtr expr );`. 
+- It must implement a copy operator. 
+- It must implement a static member function `static ast::type::StructPtr makeType( ast::type::TypesCache & cache );`. 
+  
+Declaration of our brand new Light shader structure:  
+  
+```cpp
+#include <ShaderWriter/CompositeTypes/StructInstance.hpp>
+#include <ShaderWriter/VecTypes/Vec3.hpp>
+#include <ShaderWriter/BaseTypes/Float.hpp>
+
+namespace shader
+{
+    struct Light
+        : public sdw::StructInstance
+    {
+        // Mandatory members
+        Light( ast::Shader * shader, ast::expr::ExprPtr expr );
+        Light & operator=( Light const & rhs );
+        static ast::type::StructPtr makeType( ast::type::TypesCache & cache );
+
+        // Content of the structure
+        sdw::Vec3 color;
+        sdw::Float intensity;
+
+    private:
+        // In order to prevent users to add members to your struct, I advise you to hide those:
+        using sdw::StructInstance::getMember;
+        using sdw::StructInstance::getMemberArray;
+    };
+}
+```
+  
+Now, we have a valid interface for ShaderWriter, that can be used in your C++ shader code.  
+Let's have a look of how to implement that interface:  
+   
+```cpp
+#include <ShaderWriter/BaseTypes/Float.hpp>
+
+namespace shader
+{
+    Light::Light( Shader * shader
+        , ast::expr::ExprPtr expr )
+        : StructInstance{ shader, std::move( expr ) }
+        , color{ getMember< Vec3 >( "color" ) }
+        , intensity{ getMember< Float >( "intensity" ) }
+    {
+    }
+```
+  
+Here the members are initialised, rather simply, using sdw::StructInstance::getMember function.  
+The constructor must have this form since ShaderWriter will use it to create an instance off our structure.  
+  
+```cpp
+    Light & Light::operator=( Light const & rhs )
+    {
+        StructInstance::operator=( rhs );
+        return *this;
+    }
+```
+  
+A bit more puzzling is the copy operator: it doesn't copy the members, it's rather a mockup for internal use in ShaderWriter.  
+  
+```cpp
+    ast::type::StructPtr Light::makeType( ast::type::TypesCache & cache )
+    {
+        auto result = std::make_unique< ast::type::Struct >( cache
+            , ast::type::MemoryLayout::eStd140
+            , "Light" );
+
+        if ( result->empty() )
+        {
+            result->declMember( "color", ast::type::Kind::eVec3F );
+            result->declMember( "intensity", ast::type::Kind::eFloat );
+        }
+
+        return result;
+    }
+}
+```
+  
+This `makeType` function effectively declares our structure type.  
+All types in ShaderWriter are cached, and ShaderWriter will call this function every time an instance of our type is needed.  
+Hence we need to check that the struct members don't exist before trying to declare them.  
+  
+That's all for the structure creation.  
+  
+Now, we want to use it as an array member of an UBO.  
+To do that, we'll simply use sdw::Ubo, and add our structure to it:  
+  
+```cpp
+sdw::Ubo lights{ writer, "LightUbo", 0u /*binding*/, 0u /*set*/, ast::type::MemoryLayout::eStd140 };
+lights.declMember< Light >( "lights", ast::type::UnknownArraySize );
+lights.end();
+```
+  
+Here we are, we've got our UBO containing an array of our custom `Light` type.  
+  
+Enjoy :D.  
