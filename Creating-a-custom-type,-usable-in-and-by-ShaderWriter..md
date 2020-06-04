@@ -134,8 +134,11 @@ Now, we want to use it as an array member of an UBO.
 To do that, we'll simply use sdw::Ubo, and add our structure to it:  
   
 ```cpp
+// First, we need to declare our type:
+writer.declType< Light >();
+// Then we can declare the UBO itself
 sdw::Ubo lights{ writer, "LightUbo", 0u /*binding*/, 0u /*set*/, ast::type::MemoryLayout::eStd140 };
-lights.declMember< Light >( "lights", ast::type::UnknownArraySize );
+lights.declStructMember< Light >( "lights", ast::type::UnknownArraySize );
 lights.end();
 ```
   
