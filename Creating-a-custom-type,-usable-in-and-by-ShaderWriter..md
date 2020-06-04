@@ -86,8 +86,8 @@ namespace shader
     Light::Light( Shader * shader
         , ast::expr::ExprPtr expr )
         : StructInstance{ shader, std::move( expr ) }
-        , color{ getMember< Vec3 >( "color" ) }
-        , intensity{ getMember< Float >( "intensity" ) }
+        , color{ getMember< sdw::Vec3 >( "color" ) }
+        , intensity{ getMember< sdw::Float >( "intensity" ) }
     {
     }
 ```
@@ -98,7 +98,7 @@ The constructor must have this form since ShaderWriter will use it to create an 
 ```cpp
     Light & Light::operator=( Light const & rhs )
     {
-        StructInstance::operator=( rhs );
+        sdw::StructInstance::operator=( rhs );
         return *this;
     }
 ```
