@@ -137,9 +137,10 @@ To do that, we'll simply use sdw::Ubo, and add our structure to it:
 // First, we need to declare our type:
 writer.declType< Light >();
 // Then we can declare the UBO itself
-sdw::Ubo lights{ writer, "LightUbo", 0u /*binding*/, 0u /*set*/, ast::type::MemoryLayout::eStd140 };
-lights.declStructMember< Light >( "lights", ast::type::UnknownArraySize );
-lights.end();
+sdw::Ubo lightsUbo{ writer, "LightsUbo", 0u /*binding*/, 0u /*set*/, ast::type::MemoryLayout::eStd140 };
+// Our light array
+auto lights = lightsUbo.declStructMember< Light >( "lights", ast::type::UnknownArraySize );
+lightsUbo.end();
 ```
   
 Here we are, we've got our UBO containing an array of our custom `Light` type.  
