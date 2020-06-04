@@ -67,7 +67,7 @@ namespace sdw
 {
     // Add the specialization of sdw::TypeTraits, for our type
     template<>
-    struct TypeTraits< castor3d::shader::Light >
+    struct TypeTraits< shader::Light >
     {
         // This is the only struct member needed by ShaderWriter to be able to build and recognize our type.
         static ast::type::Kind constexpr TypeEnum = ast::type::Kind( shader::TypeName::eLight );
