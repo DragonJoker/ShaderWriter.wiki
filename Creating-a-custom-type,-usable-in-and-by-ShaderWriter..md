@@ -19,11 +19,12 @@ layout(binding = 0, std140) uniform LightUbo
   
 ### Custom type creation  
 The first step is the creation of the custom light type.  
-As it is meant to be used as an instance of a shader structure, and to be usable by ShaderWriter, a few things are necessary:  
+As it is meant to be used as an instance of a shader structure, and to be usable by ShaderWriter, a some constraints are necessary:  
 - It must extend `sdw::StructInstance`. 
 - It's constructor must be in the form `MyClass( ast::Shader * shader, ast::expr::ExprPtr expr );`. 
 - It must implement a copy operator. 
 - It must implement a static member function `static ast::type::StructPtr makeType( ast::type::TypesCache & cache );`. 
+- It must add a specialization to `sdw::TypeTraits` for our type.  
   
 Declaration of our brand new Light shader structure:  
   
@@ -50,6 +51,26 @@ namespace shader
         // In order to prevent users to add members to your struct, I advise you to hide those:
         using sdw::StructInstance::getMember;
         using sdw::StructInstance::getMemberArray;
+    };
+
+    // Optional macro for parameter types definitions.
+    Writer_Parameter( Light );
+
+    // Let's create an enumerator for our custom type (we may need more than one custom type, right ?)
+    // This enumeration must continue the values from ast::type::Kind
+    enum class TypeName
+    {
+        eLight = int( ast::type::Kind::eCount ),
+    };
+}
+namespace sdw
+{
+    // Add the specialization of sdw::TypeTraits, for our type
+    template<>
+    struct TypeTraits< castor3d::shader::Light >
+    {
+        // This is the only struct member needed by ShaderWriter to be able to build and recognize our type.
+        static ast::type::Kind constexpr TypeEnum = ast::type::Kind( shader::TypeName::eLight );
     };
 }
 ```
