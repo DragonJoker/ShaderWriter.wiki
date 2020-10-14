@@ -10,6 +10,9 @@ It includes all of the following:
 -   Shader input variables declarations.
 -   Shader output variables declarations.
 -   Local variables declarations.
+-   Structure type declarations.
+-   Uniform buffer declarations.
+-   Storage buffer declarations.
 
 Additionally, `sdw::ShaderWriter` is derived in shader stage specific
 classes:
@@ -33,10 +36,9 @@ auto mapHdr = writer.declSampledImage< FImg2DRgba32 >( "mapHdr"
     , 0u ); // set
 auto uv = writer.declInput< Vec2 >( "uv"
     , 0u ); // location
-sdw::Ubo hdrConfig{ writer
-    , "HdrConfig" // name
-    , 1u          // binding
-    , 0u };       // set
+auto hdrConfig = writer.declUniformBuffer<>( "HdrConfig"
+    , 1u    // binding
+    , 0u ); // set
 auto uboExposure = hdrConfig.declMember< Float >( "uboExposure" );
 auto uboGamma = hdrConfig.declMember< Float >( "uboGamma" );
 hdrConfig.end();
@@ -59,7 +61,7 @@ writer.implementFunction< sdw::Void >( "main"
     , [&]()
     {
         auto hdrColor = writer.declLocale( "hdrColor"
-            , texture( mapHdr, uv ).rgb() );
+            , mapHdr.sample( uv ).rgb() );
         hdrColor *= vec3( uboExposure );
         fragOutput = vec4( applyGamma( uboGamma, hdrColor ), 1.0_f );
     } );
