@@ -128,8 +128,8 @@ Hence we need to check that the struct members don't exist before trying to decl
   
 That's all for the structure creation.  
   
-### Use inside an Uniform Buffer  
-Now, we can use it as an array member of an uniform buffer.  
+### Use inside a Uniform Buffer  
+Now, we can use it as an array member of a uniform buffer.  
 To do that, we'll simply use sdw::Ubo, and add our structure to it:  
   
 ```cpp
