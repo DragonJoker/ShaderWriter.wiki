@@ -93,7 +93,7 @@ namespace shader
 ```
   
 Here the members are initialised, rather simply, using sdw::StructInstance::getMember function.  
-The constructor must have this form since ShaderWriter will use it to create an instance of our structure.  
+The constructor must have this form, which is shared with all other sdw:: types, since ShaderWriter will use it internally to create an instance of our structure.  
   
 ```cpp
     Light & Light::operator=( Light const & rhs )
