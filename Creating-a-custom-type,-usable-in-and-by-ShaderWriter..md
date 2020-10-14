@@ -19,7 +19,7 @@ layout(binding = 0, std140) uniform LightUbo
   
 ### Custom type creation  
 The first step is the creation of the custom light type.  
-As it is meant to be used as an instance of a shader structure, and to be usable by ShaderWriter, a some constraints are necessary:  
+As it is meant to be used as an instance of a shader structure, and to be usable by ShaderWriter, some constraints are necessary:  
 - It must extend `sdw::StructInstance`. 
 - It's constructor must be in the form `MyClass(ast::Shader * shader, ast::expr::ExprPtr expr);`. 
 - It must implement a copy operator. 
