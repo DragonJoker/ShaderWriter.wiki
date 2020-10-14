@@ -147,7 +147,7 @@ fragOutput = lights[0].color * lights[1].intensity;
 ```
   
 ### Use inside a Storage Buffer  
-Of course, we can use it inside a storage buffer, the same way we did for uniform buffer.  
+Of course, we can use it inside a storage buffer, the same way we did for uniform buffer (using `sdw::ShaderWriter::declShaderStorageBuffer`).  
 Additionally, we can use ArraySsbo:  
   
 ```cpp
