@@ -108,8 +108,7 @@ A bit more puzzling is the copy operator: it doesn't copy the members, it's rath
 ```cpp
     ast::type::StructPtr Light::makeType( ast::type::TypesCache & cache )
     {
-        auto result = std::make_unique< ast::type::Struct >( cache
-            , ast::type::MemoryLayout::eStd140
+        auto result = cache.getStruct( ast::type::MemoryLayout::eStd140
             , "Light" );
 
         if ( result->empty() )
