@@ -2,7 +2,7 @@
 ShaderWriter allows you to create your own types, to use for example inside an UBO or an SSBO.  
 Doing so is not that complex, but a few things need to be done.  
   
-Let's say we want to create a `Light` custom type holding, a color and an intensity.  
+Let's say we want to create a `Light` custom type holding a color and an intensity.  
 The GLSL code for such a light, and its use as an array inside an UBO would look like this: 
   
 ```glsl
