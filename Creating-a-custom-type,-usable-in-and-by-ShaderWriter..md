@@ -128,20 +128,35 @@ Hence we need to check that the struct members don't exist before trying to decl
   
 That's all for the structure creation.  
   
-### Use inside an UBO  
-Now, we want to use it as an array member of an UBO.  
+### Use inside an Uniform Buffer  
+Now, we can use it as an array member of an uniform buffer.  
 To do that, we'll simply use sdw::Ubo, and add our structure to it:  
   
 ```cpp
 // First, we need to declare our type:
 writer.declType< Light >();
-// Then we can declare the UBO itself
-sdw::Ubo lightsUbo{ writer, "LightsUbo", 0u /*binding*/, 0u /*set*/, ast::type::MemoryLayout::eStd140 };
-// Our light array
+// Then we can declare the Uniform Buffer itself
+auto lightsUbo = writer.declUniformBuffer<>( "LightsUbo", 0u /*binding*/, 0u /*set*/, ast::type::MemoryLayout::eStd140 };
+// Our light array member of this Uniform Buffer
 auto lights = lightsUbo.declStructMember< Light >( "lights", ast::type::UnknownArraySize );
 lightsUbo.end();
+
+// ...
+// Usage:
+fragOutput = lights[0].color * lights[1].intensity;
 ```
   
-Here we are, we've got our UBO containing an array of our custom `Light` type.  
+### Use inside a Storage Buffer  
+Of course, we can use it inside a storage buffer, the same way we did for uniform buffer.  
+Additionally, we can use ArraySsbo:  
+  
+```cpp
+// The only thing needed is to declare the ArraySsbo
+auto lights = writer.declArrayShaderStorageBuffer< Light >( "LightsSsbo", 0u /*binding*/, 0u /*set*/ );
+
+// ...
+// Usage:
+fragOutput = lights[0].color * lights[1].intensity;
+```
   
 Enjoy :D.  
