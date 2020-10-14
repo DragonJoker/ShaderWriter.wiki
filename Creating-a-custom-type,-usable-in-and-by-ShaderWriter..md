@@ -26,7 +26,7 @@ As it is meant to be used as an instance of a shader structure, and to be usable
 - It must implement a static member function `static ast::type::StructPtr makeType(ast::type::TypesCache & cache);`. 
 - It must add a specialization to `sdw::TypeTraits` for our type.  
   
-Declaration of our brand new Light shader structure:  
+Lets see the declaration of our brand new Light shader structure:  
   
 ```cpp
 #include <ShaderWriter/CompositeTypes/StructInstance.hpp>
