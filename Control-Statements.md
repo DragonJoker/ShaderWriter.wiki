@@ -1,5 +1,5 @@
 
-The header `ShaderWriter/ShaderWriter.hpp` describes the
+The header `ShaderWriter/Writer.hpp` describes the
 `sdw::ShaderWriter` class and derived, but it also introduces helper
 macros to write control statements.
 
