@@ -21,7 +21,7 @@ layout(binding = 0, std140) uniform LightUbo
 The first step is the creation of the custom light type.  
 As it is meant to be used as an instance of a shader structure, and to be usable by ShaderWriter, some constraints are necessary:  
 - It must inherit from `sdw::StructInstance`. 
-- It's constructor must be in the form `MyClass(ast::Shader * shader, ast::expr::ExprPtr expr);`. 
+- It's constructor must be in the form `MyClass(sdw::ShaderWriter & writer, ast::expr::ExprPtr expr);`. 
 - It must implement a copy operator. 
 - It must implement a static member function `static ast::type::StructPtr makeType(ast::type::TypesCache & cache);`. 
 - It must add a specialization to `sdw::TypeTraits` for our type.  
@@ -30,8 +30,8 @@ Lets see the declaration of our brand new Light shader structure:
   
 ```cpp
 #include <ShaderWriter/CompositeTypes/StructInstance.hpp>
-#include <ShaderWriter/VecTypes/Vec3.hpp>
 #include <ShaderWriter/BaseTypes/Float.hpp>
+#include <ShaderWriter/VecTypes/Vec3.hpp>
 
 namespace shader
 {
@@ -39,7 +39,7 @@ namespace shader
         : public sdw::StructInstance
     {
         // Mandatory members
-        Light( ast::Shader * shader, ast::expr::ExprPtr expr );
+        Light( sdw::ShaderWriter & writer, ast::expr::ExprPtr expr );
         Light & operator=( Light const & rhs );
         static ast::type::StructPtr makeType( ast::type::TypesCache & cache );
 
@@ -83,17 +83,17 @@ Let's have a look of how to implement that interface:
 
 namespace shader
 {
-    Light::Light( Shader * shader
+    Light::Light( ShaderWriter & writer
         , ast::expr::ExprPtr expr )
-        : StructInstance{ shader, std::move( expr ) }
+        : StructInstance{ writer, std::move( expr ) }
         , color{ getMember< sdw::Vec3 >( "color" ) }
         , intensity{ getMember< sdw::Float >( "intensity" ) }
     {
     }
 ```
   
-Here the members are initialised, rather simply, using sdw::StructInstance::getMember function.  
-The constructor must have this form, which is shared with all other sdw:: types, since ShaderWriter will use it internally to create an instance of our structure.  
+Here the members are initialised, rather simply, using `sdw::StructInstance::getMember` function.  
+The constructor must have this form, which is shared with all other `sdw::` types, since ShaderWriter will use it internally to create an instance of our structure.  
   
 ```cpp
     Light & Light::operator=( Light const & rhs )
