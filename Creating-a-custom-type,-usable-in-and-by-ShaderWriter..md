@@ -21,7 +21,7 @@ layout(binding = 0, std140) uniform LightUbo
 The first step is the creation of the custom light type.  
 As it is meant to be used as an instance of a shader structure, and to be usable by ShaderWriter, some constraints are necessary:  
 - It must inherit from `sdw::StructInstance`. 
-- It's constructor must be in the form `MyClass(sdw::ShaderWriter & writer, ast::expr::ExprPtr expr);`. 
+- It's constructor must be in the form `MyClass(sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled);`. 
 - It must implement a copy operator. 
 - It must implement a static member function `static ast::type::StructPtr makeType(ast::type::TypesCache & cache);`. 
 - It must add a specialization to `sdw::TypeTraits` for our type.  
@@ -39,7 +39,7 @@ namespace shader
         : public sdw::StructInstance
     {
         // Mandatory members
-        Light( sdw::ShaderWriter & writer, ast::expr::ExprPtr expr );
+        Light( sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled );
         Light & operator=( Light const & rhs );
         static ast::type::StructPtr makeType( ast::type::TypesCache & cache );
 
@@ -84,8 +84,9 @@ Let's have a look of how to implement that interface:
 namespace shader
 {
     Light::Light( ShaderWriter & writer
-        , ast::expr::ExprPtr expr )
-        : StructInstance{ writer, std::move( expr ) }
+        , ast::expr::ExprPtr expr
+        , bool enabled )
+        : StructInstance{ writer, std::move( expr ), enabled }
         , color{ getMember< sdw::Vec3 >( "color" ) }
         , intensity{ getMember< sdw::Float >( "intensity" ) }
     {
