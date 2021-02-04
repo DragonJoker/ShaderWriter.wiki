@@ -23,8 +23,7 @@ As it is meant to be used as an instance of a shader structure, and to be usable
 - It must inherit from `sdw::StructInstance`. 
 - It's constructor must be in the form `MyClass(sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled);`. 
 - It must implement a copy operator. 
-- It must implement a static member function `static ast::type::StructPtr makeType(ast::type::TypesCache & cache);`. 
-- It must add a specialization to `sdw::TypeTraits` for our type.  
+- It must implement a static member function `static ast::type::StructPtr makeType(ast::type::TypesCache & cache);`.  
   
 Lets see the declaration of our brand new Light shader structure:  
   
@@ -55,23 +54,6 @@ namespace shader
 
     // Optional macro for parameter types definitions.
     Writer_Parameter( Light );
-
-    // Let's create an enumerator for our custom type (we may need more than one custom type, right ?)
-    // This enumeration must continue the values from ast::type::Kind
-    enum class TypeName
-    {
-        eLight = int( ast::type::Kind::eCount ),
-    };
-}
-namespace sdw
-{
-    // Add the specialization of sdw::TypeTraits, for our type
-    template<>
-    struct TypeTraits< shader::Light >
-    {
-        // This is the only struct member needed by ShaderWriter to be able to build and recognize our type.
-        static ast::type::Kind constexpr TypeEnum = ast::type::Kind( shader::TypeName::eLight );
-    };
 }
 ```
   
