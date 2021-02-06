@@ -1,9 +1,9 @@
 ### Introduction  
-ShaderWriter allows you to create your own types, to use for example inside an UBO or an SSBO.  
+ShaderWriter allows you to create your own types, to use for example inside an UBO or an SSBO, or as a function parameter.  
 Doing so is not that complex, but a few things need to be done.  
   
-Let's say we want to create a `Light` custom type holding a color and an intensity.  
-The GLSL code for such a light, and its use as an array inside an UBO would look like this: 
+Let's say we want to create a `Light` custom type holding a color and an intensity, and write a function computing some stuff from it.  
+The GLSL code for such a light, and its use as an array inside an UBO would look like this
   
 ```glsl
 struct Light
@@ -15,6 +15,10 @@ layout(binding = 0, std140) uniform LightUbo
 {
     Light lights[];
 };
+vec3 getLightRealColor( in Light light )
+{
+    return color * intensity;
+}
 ```
   
 ### Custom type creation  
@@ -52,7 +56,7 @@ namespace shader
         using sdw::StructInstance::getMemberArray;
     };
 
-    // Optional macro for parameter types definitions.
+    // Mandatory macro for parameter types definitions.
     Writer_Parameter( Light );
 }
 ```
@@ -124,9 +128,17 @@ auto lightsUbo = writer.declUniformBuffer<>( "LightsUbo", 0u /*binding*/, 0u /*s
 auto lights = lightsUbo.declStructMember< Light >( "lights", ast::type::UnknownArraySize );
 lightsUbo.end();
 
+// Let's declare the getLightRealColor function
+auto getLightRealColor = writer.implementFunction< Vec3 >( "getLightRealColor"
+    , [&]( Light const & light )
+    {
+        writer.returnStmt( light.color * intensity );
+    }
+    , InLight{ writer, "light" } ); // This InLight type is generated from the macro Writer_Parameter
+
 // ...
 // Usage:
-fragOutput = lights[0].color * lights[1].intensity;
+fragOutput = getLightRealColor( lights[0] );
 ```
   
 ### Use inside a Storage Buffer  
