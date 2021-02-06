@@ -120,9 +120,7 @@ Now, we can use it as an array member of a uniform buffer.
 To do that, we'll simply use sdw::Ubo, and add our structure to it:  
   
 ```cpp
-// First, we need to declare our type:
-writer.declType< Light >();
-// Then we can declare the Uniform Buffer itself
+// Declare the Uniform Buffer itself
 auto lightsUbo = writer.declUniformBuffer<>( "LightsUbo", 0u /*binding*/, 0u /*set*/, ast::type::MemoryLayout::eStd140 };
 // Our light array member of this Uniform Buffer
 auto lights = lightsUbo.declStructMember< Light >( "lights", 8u );
