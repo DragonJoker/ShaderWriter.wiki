@@ -151,7 +151,7 @@ auto lights = writer.declArrayShaderStorageBuffer< Light >( "LightsSsbo", 0u /*b
 
 // ...
 // Usage:
-fragOutput = lights[0].color * lights[1].intensity;
+fragOutput = getLightRealColor( lights[0] );
 ```
   
 Enjoy :D.  
