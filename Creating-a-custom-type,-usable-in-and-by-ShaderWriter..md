@@ -13,7 +13,7 @@ struct Light
 };
 layout(binding = 0, std140) uniform LightUbo
 {
-    Light lights[];
+    Light lights[8];
 };
 vec3 getLightRealColor( in Light light )
 {
@@ -125,7 +125,7 @@ writer.declType< Light >();
 // Then we can declare the Uniform Buffer itself
 auto lightsUbo = writer.declUniformBuffer<>( "LightsUbo", 0u /*binding*/, 0u /*set*/, ast::type::MemoryLayout::eStd140 };
 // Our light array member of this Uniform Buffer
-auto lights = lightsUbo.declStructMember< Light >( "lights", ast::type::UnknownArraySize );
+auto lights = lightsUbo.declStructMember< Light >( "lights", 8u );
 lightsUbo.end();
 
 // Let's declare the getLightRealColor function
