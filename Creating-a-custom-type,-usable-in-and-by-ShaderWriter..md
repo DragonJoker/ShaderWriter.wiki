@@ -26,7 +26,7 @@ The first step is the creation of the custom light type.
 As it is meant to be used as an instance of a shader structure, and to be usable by ShaderWriter, some constraints are necessary:  
 - It must inherit from `sdw::StructInstance`. 
 - It's constructor must be in the form `MyClass(sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled);`. 
-- It must implement a copy operator. 
+- It must implement a shallow copy operator, or use the macro `SDW_DeclStructInstance`. 
 - It must implement a static member function `static ast::type::StructPtr makeType(ast::type::TypesCache & cache);`.  
   
 Lets see the declaration of our brand new Light shader structure:  
@@ -43,7 +43,7 @@ namespace shader
     {
         // Mandatory members
         Light( sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled );
-        Light & operator=( Light const & rhs );
+	SDW_DeclStructInstance( , Light );
         static ast::type::StructPtr makeType( ast::type::TypesCache & cache );
 
         // Content of the structure
@@ -151,5 +151,32 @@ auto lights = writer.declArrayShaderStorageBuffer< Light >( "LightsSsbo", 0u /*b
 // Usage:
 fragOutput = getLightRealColor( lights[0] );
 ```
+
+### About the macro `SDW_DeclStructInstance`
+It is used to provide a basic implementation for copy and move ctors/assignment operators and destructor.  
+It is defined as is:
+```cpp
+#define SDW_DeclStructInstance( expdecl, name )\
+	expdecl ~name()override = default;\
+	expdecl name & operator=( name const & rhs )\
+	{\
+		sdw::StructInstance::operator=( rhs );\
+		return *this;\
+	}\
+	expdecl name & operator=( name && rhs )\
+	{\
+		sdw::StructInstance::operator=( std::move( rhs ) );\
+		return *this;\
+	}\
+	expdecl name( name const & rhs ) = default;\
+	expdecl name( name && rhs ) = default
+
+```
   
+If you want to use specific ones, some insight is needed.
+ShaderWriter uses copy and move assignment operators to actually write assignment expressions in the resulting AST.
+Hence, when writing those assignment operators, you must make sure that the sdw members of your type are not copied/moved.  
+  
+
+### Conclusion
 Enjoy :D.  
