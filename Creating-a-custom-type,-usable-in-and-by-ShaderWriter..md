@@ -1,4 +1,12 @@
-### Introduction  
+### Table of Contents
+1. [Introduction](#introduction)
+2. [Custom type creation](#custom-type-creation)
+3. [Use inside a Uniform Buffer](#use-inside-a-uniform-buffer)
+4. [Use inside a Storage Buffer](#use-inside-a-storage-buffer)
+5. [About the macro `SDW_DeclStructInstance`](#about-the-macro-sdw_declstructinstance)
+6. [Conclusion](#conclusion)
+
+### Introduction
 ShaderWriter allows you to create your own types, to use for example inside an UBO or an SSBO, or as a function parameter.  
 Doing so is not that complex, but a few things need to be done.  
   
@@ -21,7 +29,7 @@ vec3 getLightRealColor( in Light light )
 }
 ```
   
-### Custom type creation  
+### Custom type creation
 The first step is the creation of the custom light type.  
 As it is meant to be used as an instance of a shader structure, and to be usable by ShaderWriter, some constraints are necessary:  
 - It must inherit from `sdw::StructInstance`. 
@@ -105,7 +113,7 @@ Hence we need to check that the struct members don't exist before trying to decl
   
 That's all for the structure creation.  
   
-### Use inside a Uniform Buffer  
+### Use inside a Uniform Buffer
 Now, we can use it as an array member of a uniform buffer.  
 To do that, we'll simply use sdw::Ubo, and add our structure to it:  
   
@@ -129,7 +137,7 @@ auto getLightRealColor = writer.implementFunction< Vec3 >( "getLightRealColor"
 fragOutput = getLightRealColor( lights[0] );
 ```
   
-### Use inside a Storage Buffer  
+### Use inside a Storage Buffer
 Of course, we can use it inside a storage buffer, the same way we did for uniform buffer (using `sdw::ShaderWriter::declShaderStorageBuffer`).  
 Additionally, we can use `sdw::ArraySsbo`:  
   
@@ -168,5 +176,5 @@ ShaderWriter uses copy and move assignment operators to actually write assignmen
 Hence, when writing those assignment operators, you must make sure that the sdw members of your type are not copied/moved.  
   
 
-### Conclusion
+### Conclusion <a name="conclusion">
 Enjoy :D.  
