@@ -34,7 +34,7 @@ The first step is the creation of the custom light type.
 As it is meant to be used as an instance of a shader structure, and to be usable by ShaderWriter, some constraints are necessary:  
 - It must inherit from `sdw::StructInstance`. 
 - It's constructor must be in the form `MyClass(sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled);`. 
-- It must implement a shallow copy operator, or use the macro `SDW_DeclStructInstance`. 
+- It must implement shallow copy and move assignment operators, or use the macro `SDW_DeclStructInstance`. 
 - It must implement a static member function `static ast::type::StructPtr makeType(ast::type::TypesCache & cache);`.  
   
 Lets see the declaration of our brand new Light shader structure:  
