@@ -83,16 +83,6 @@ Here the members are initialised, rather simply, using `sdw::StructInstance::get
 The constructor must have this form, which is shared with all other `sdw::` types, since ShaderWriter will use it internally to create an instance of our structure.  
   
 ```cpp
-    Light & Light::operator=( Light const & rhs )
-    {
-        sdw::StructInstance::operator=( rhs );
-        return *this;
-    }
-```
-  
-A bit more puzzling is the copy operator: it doesn't copy the members, it's rather a mockup for internal use in ShaderWriter.  
-  
-```cpp
     ast::type::StructPtr Light::makeType( ast::type::TypesCache & cache )
     {
         auto result = cache.getStruct( ast::type::MemoryLayout::eStd140
