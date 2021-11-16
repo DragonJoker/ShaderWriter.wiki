@@ -57,7 +57,8 @@ auto applyGamma = writer.implementFunction< Vec3 >( "applyGamma"
     , InVec3{ writer, "hdr" } );
 
 // Main
-writer.implementMain( [&]()
+writer.implementMainT< VoidT, VoidT >( [&]( FragmentIn in
+    , FragmentOut out )
     {
         auto hdrColor = writer.declLocale( "hdrColor"
             , mapHdr.sample( uv ).rgb() );
