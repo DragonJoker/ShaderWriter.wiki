@@ -3,7 +3,6 @@
 2. [Custom type creation](#custom-type-creation)
 3. [Use inside a Uniform Buffer](#use-inside-a-uniform-buffer)
 4. [Use inside a Storage Buffer](#use-inside-a-storage-buffer)
-5. [About the macro `SDW_DeclStructInstance`](#about-the-macro-sdw_declstructinstance)
 6. [Conclusion](#conclusion)
 
 ### Introduction
@@ -36,6 +35,8 @@ As it is meant to be used as an instance of a shader structure, and to be usable
 - It's constructor must be in the form `MyClass(sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled);`. 
 - It must implement shallow copy and move assignment operators, or use the macro `SDW_DeclStructInstance`. 
 - It must implement a static member function `static ast::type::StructPtr makeType(ast::type::TypesCache & cache);`.  
+
+All those steps can be bypassed, using the helper `sdw::StructInstanceHelperT`, which is used in the rest of this small tutorial.
   
 Lets see the declaration of our brand new Light shader structure:  
   
@@ -46,71 +47,28 @@ Lets see the declaration of our brand new Light shader structure:
 
 namespace shader
 {
-    struct Light
-        : public sdw::StructInstance
-    {
-        // Mandatory members
-        Light( sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled );
-	SDW_DeclStructInstance( , Light );
-        static ast::type::StructPtr makeType( ast::type::TypesCache & cache );
+	struct Light
+		: public sdw::StructInstanceHelperT< "Light"
+			, ast::type::MemoryLayout::eStd140
+			, sdw::StructFieldT< sdw::Vec4, "colorIntensity" > >
+	{
+		Light( sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled )
+			: StructInstanceHelperT{ writer, std::move( expr ), enabled }
+		{
+		}
 
-        // Content of the structure
-        sdw::Vec3 color;
-        sdw::Float intensity;
+		auto colorIntensity() { return getMember< "colorIntensity" >(); }
+		auto color() { return colorIntensity().xyz(); }
+		auto intensity() { return colorIntensity().w(); }
+	};
 
-    private:
-        // In order to prevent users to add members to your struct, I advise you to hide those:
-        using sdw::StructInstance::getMember;
-        using sdw::StructInstance::getMemberArray;
-    };
-
-    // Mandatory macro for parameter types definitions.
+    // Useful macro for parameter types definitions.
     Writer_Parameter( Light );
 }
 ```
   
 Now, we have a valid interface for ShaderWriter, that can be used in your C++ shader code.  
-Let's have a look of how to implement that interface:  
-   
-```cpp
-#include <ShaderWriter/BaseTypes/Float.hpp>
-
-namespace shader
-{
-    Light::Light( ShaderWriter & writer
-        , ast::expr::ExprPtr expr
-        , bool enabled )
-        : StructInstance{ writer, std::move( expr ), enabled }
-        , color{ getMember< sdw::Vec3 >( "color" ) }
-        , intensity{ getMember< sdw::Float >( "intensity" ) }
-    {
-    }
-```
-  
-Here the members are initialised, rather simply, using `sdw::StructInstance::getMember` function.  
-The constructor must have this form, which is shared with all other `sdw::` types, since ShaderWriter will use it internally to create an instance of our structure.  
-  
-```cpp
-    ast::type::StructPtr Light::makeType( ast::type::TypesCache & cache )
-    {
-        auto result = cache.getStruct( ast::type::MemoryLayout::eStd140
-            , "Light" );
-
-        if ( result->empty() )
-        {
-            result->declMember( "color", ast::type::Kind::eVec3F );
-            result->declMember( "intensity", ast::type::Kind::eFloat );
-        }
-
-        return result;
-    }
-}
-```
-  
-This `makeType` function effectively declares our structure type.  
-All types in ShaderWriter are cached, and ShaderWriter will call this function every time an instance of our type is needed.  
-Hence we need to check that the struct members don't exist before trying to declare them.  
-  
+The use of `sdw::StructInstanceHelperT` also provides a compile time implementation for it.  
 That's all for the structure creation.  
   
 ### Use inside a Uniform Buffer
@@ -128,7 +86,7 @@ lightsUbo.end();
 auto getLightRealColor = writer.implementFunction< Vec3 >( "getLightRealColor"
     , [&]( Light const & light )
     {
-        writer.returnStmt( light.color * intensity );
+        writer.returnStmt( light.color() * intensity() );
     }
     , InLight{ writer, "light" } ); // This InLight type is generated from the macro Writer_Parameter
 
@@ -149,32 +107,6 @@ auto lights = writer.declArrayShaderStorageBuffer< Light >( "LightsSsbo", 0u /*b
 // Usage:
 fragOutput = getLightRealColor( lights[0] );
 ```
-
-### About the macro `SDW_DeclStructInstance`
-It is used to provide a basic implementation for copy and move ctors/assignment operators and destructor.  
-It is defined as is:
-```cpp
-#define SDW_DeclStructInstance( expdecl, name )\
-	expdecl ~name()override = default;\
-	expdecl name & operator=( name const & rhs )\
-	{\
-		sdw::StructInstance::operator=( rhs );\
-		return *this;\
-	}\
-	expdecl name & operator=( name && rhs )\
-	{\
-		sdw::StructInstance::operator=( std::move( rhs ) );\
-		return *this;\
-	}\
-	expdecl name( name const & rhs ) = default;\
-	expdecl name( name && rhs ) = default
-
-```
-  
-If you want to use specific ones, some insight is needed.
-ShaderWriter uses copy and move assignment operators to actually write assignment expressions in the resulting AST.
-Hence, when writing those assignment operators, you must make sure that the sdw members of your type are not copied/moved.  
-  
 
 ### Conclusion <a name="conclusion">
 Enjoy :D.  
