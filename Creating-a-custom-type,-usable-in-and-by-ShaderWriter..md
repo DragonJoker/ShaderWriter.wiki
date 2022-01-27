@@ -48,9 +48,9 @@ Lets see the declaration of our brand new Light shader structure:
 namespace shader
 {
 	struct Light
-		: public sdw::StructInstanceHelperT< "Light"
-			, ast::type::MemoryLayout::eStd140
-			, sdw::StructFieldT< sdw::Vec4, "colorIntensity" > >
+		: public sdw::StructInstanceHelperT< "Light" // The structure name
+			, ast::type::MemoryLayout::eStd140 // Its memory layout
+			, sdw::StructFieldT< sdw::Vec4, "colorIntensity" > > // And its fields (of course, you can have more than one).
 	{
 		Light( sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled )
 			: StructInstanceHelperT{ writer, std::move( expr ), enabled }
