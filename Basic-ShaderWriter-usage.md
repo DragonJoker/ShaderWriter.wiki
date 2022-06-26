@@ -3,7 +3,7 @@ You will never use this, because the `sdw::ShaderWriter` base class exposes all 
 
 When you want to declare a value with a type, say for the following glsl : `vec3 a;`, you will use `auto a = writer.declLocale< sdw::Vec3 >( "a" );`  
   
-If you want to set the value of a with something, like in the following glsl : `a = vec3( 0.0, 1.0, 0.0 );`, you will use the matching composite ctor helper, this way : `a = vec3( 0.0_f, 1.0_f, 0.0_f );`.  
+If you want to set the value of `a` with something, like in the following glsl : `a = vec3( 0.0, 1.0, 0.0 );`, you will use the matching composite ctor helper, this way : `a = vec3( 0.0_f, 1.0_f, 0.0_f );`.  
 Note the use of the custom literal suffix `_f` which builds an `sdw::Float` from the given literal.  
 You have literal suffixes for int,  uint, and double, respectively `_i`, `_u` and `_d`.  
   
