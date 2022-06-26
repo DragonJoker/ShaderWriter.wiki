@@ -2,9 +2,11 @@ sdw:: types, in their ctor, need an sdw::ShaderWriter, an expression (ast::Expr)
 You will never use this, because the `sdw::ShaderWriter` base class exposes all necessary functions to write a shader.  
 
 When you want to declare a value with a type, say for the following glsl : `vec3 a;`, you will use `auto a = writer.declLocale< sdw::Vec3 >( "a" );`  
+  
 If you want to set the value of a with something, like in the following glsl : `a = vec3( 0.0, 1.0, 0.0 );`, you will use the matching composite ctor helper, this way : `a = vec3( 0.0_f, 1.0_f, 0.0_f );`.  
-Note the custom literal suffix `_f` which build an `sdw::Float` from the given literal.  
+Note the use of the custom literal suffix `_f` which builds an `sdw::Float` from the given literal.  
 You have literal suffixes for int,  uint, and double, respectively `_i`, `_u` and `_d`.  
+  
 You can declare a locale variable with an initialisation value, which allows you to not specify the template parameter :  
 `auto a = writer.declLocale( "a", vec3( 0.0_f, 1.0_f, 0.0_f ) );`  
 And then `a` will be deduced as an `sdw::Vec3`.  
