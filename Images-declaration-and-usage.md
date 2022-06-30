@@ -38,7 +38,7 @@ map.lod(uv,miplevel); // uv is a vec3
 ```
 Images array
 ```cpp
-auto map = writer.declCombinedImgArray< FImg2DArrayRgba32 >( "map"
+auto map = writer.declCombinedImgArray< FImg2DRgba32 >( "map"
     , 0u     // binding
     , 0u     // set
     , 10u ); // array dimensions
@@ -78,7 +78,7 @@ combined.lod(uv,miplevel); // uv is a vec3
 ```
 Images array
 ```cpp
-auto map = writer.declSampledImgArray< FImg2DArrayRgba32 >( "map"
+auto map = writer.declSampledImgArray< FImg2DRgba32 >( "map"
     , 0u     // binding
     , 0u     // set
     , 10u ); // array dimensions
@@ -114,7 +114,7 @@ map.store(coord); // coord is an ivec3
 ```
 Images array
 ```cpp
-auto map = writer.declStorageImgArray< RWFImg2DArrayRgba32 >( "map"
+auto map = writer.declStorageImgArray< RWFImg2DRgba32 >( "map"
     , 0u     // binding
     , 0u     // set
     , 10u ); // array dimensions
