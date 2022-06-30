@@ -24,8 +24,8 @@ auto map = writer.declCombinedImg< FImg2DRgba32 >( "map"
     , 0u    // binding
     , 0u ); // set
 // ...
-map.sample(uv); // uv is a vec2
-map.lod(uv,miplevel); // uv is a vec2
+map.sample( uv ); // uv is a vec2
+map.lod( uv, miplevel ); // uv is a vec2
 ```
 Array image
 ```cpp
@@ -33,8 +33,8 @@ auto map = writer.declCombinedImg< FImg2DArrayRgba32 >( "map"
     , 0u    // binding
     , 0u ); // set
 // ...
-map.sample(uv); // uv is a vec3
-map.lod(uv,miplevel); // uv is a vec3
+map.sample( uv ); // uv is a vec3
+map.lod( uv, miplevel ); // uv is a vec3
 ```
 Images array
 ```cpp
@@ -43,8 +43,8 @@ auto map = writer.declCombinedImgArray< FImg2DRgba32 >( "map"
     , 0u     // set
     , 10u ); // array dimensions
 // ...
-map[0u].sample(uv); // uv is a vec2
-map[0u].lod(uv,miplevel); // uv is a vec2
+map[0u].sample( uv ); // uv is a vec2
+map[0u].lod( uv, miplevel ); // uv is a vec2
 ```
 
 #### SampledImage:
@@ -57,10 +57,10 @@ auto sampler = writer.declSampler< false /*ComparisonMode*/ >( "samp"
     , 1u    // binding
     , 0u ); // set
 auto combined = writer.declLocale( "combined"
-    , combine(map, sampler));
+    , combine( map, sampler ) );
 // ...
-combined.sample(uv); // uv is a vec2
-combined.lod(uv,miplevel); // uv is a vec2
+combined.sample( uv ); // uv is a vec2
+combined.lod( uv, miplevel ); // uv is a vec2
 ```
 Array image
 ```cpp
@@ -71,10 +71,10 @@ auto sampler = writer.declSampler< false /*ComparisonMode*/ >( "samp"
     , 1u    // binding
     , 0u ); // set
 auto combined = writer.declLocale( "combined"
-    , combine(map, sampler));
+    , combine( map, sampler ) );
 // ...
-combined.sample(uv); // uv is a vec3
-combined.lod(uv,miplevel); // uv is a vec3
+combined.sample( uv ); // uv is a vec3
+combined.lod( uv, miplevel ); // uv is a vec3
 ```
 Images array
 ```cpp
@@ -87,10 +87,10 @@ auto sampler = writer.declSampler< false /*ComparisonMode*/ >( "samp"
     , 0u     // set
     , 10u ); // array dimensions
 auto combined = writer.declLocale( "combined"
-    , combine(map[0u], sampler[0u]));
+    , combine( map[0u], sampler[0u] ) );
 // ...
-combined.sample(uv); // uv is a vec2
-combined.lod(uv,miplevel); // uv is a vec2
+combined.sample( uv ); // uv is a vec2
+combined.lod( uv, miplevel ); // uv is a vec2
 ```
 
 #### StorageImage:
@@ -100,8 +100,8 @@ auto map = writer.declStorageImg< RWFImg2DRgba32 >( "map"
     , 0u    // binding
     , 0u ); // set
 // ...
-map.load(coord); // coord is an ivec2
-map.store(coord); // coord is an ivec2
+map.load( coord ); // coord is an ivec2
+map.store( coord ); // coord is an ivec2
 ```
 Array image
 ```cpp
@@ -109,8 +109,8 @@ auto map = writer.declStorageImg< RWFImg2DArrayRgba32 >( "map"
     , 0u    // binding
     , 0u ); // set
 // ...
-map.load(coord); // coord is an ivec3
-map.store(coord); // coord is an ivec3
+map.load( coord ); // coord is an ivec3
+map.store( coord ); // coord is an ivec3
 ```
 Images array
 ```cpp
@@ -119,6 +119,6 @@ auto map = writer.declStorageImgArray< RWFImg2DRgba32 >( "map"
     , 0u     // set
     , 10u ); // array dimensions
 // ...
-map[0u].load(coord); // coord is an ivec2
-map[0u].store(coord); // coord is an ivec2
+map[0u].load( coord ); // coord is an ivec2
+map[0u].store( coord ); // coord is an ivec2
 ```
