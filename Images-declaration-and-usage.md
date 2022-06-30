@@ -96,7 +96,7 @@ combined.lod(uv,miplevel); // uv is a vec2
 #### StorageImage:
 Single
 ```cpp
-auto map = writer.declStorageImg< RFImg2DRgba32 >( "map"
+auto map = writer.declStorageImg< RWFImg2DRgba32 >( "map"
     , 0u    // binding
     , 0u ); // set
 // ...
