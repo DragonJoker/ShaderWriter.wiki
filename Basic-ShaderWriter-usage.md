@@ -50,7 +50,7 @@ Example:
 sdw::FragmentWriter writer;
 
 // Shader inputs
-auto mapHdr = writer.declSampledImage< FImg2DRgba32 >( "mapHdr"
+auto mapHdr = writer.declCombinedImg< FImg2DRgba32 >( "mapHdr"
     , 0u    //binding
     , 0u ); // set
 auto uv = writer.declInput< Vec2 >( "uv"
