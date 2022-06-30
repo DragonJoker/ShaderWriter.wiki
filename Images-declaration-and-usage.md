@@ -60,7 +60,7 @@ auto combined = writer.declLocale( "combined"
     , combine( map, sampler ) );
 // ...
 combined.sample( uv ); // uv is a vec2
-combined.lod( uv, miplevel ); // uv is a vec2
+combine( map, sampler ).lod( uv, miplevel ); // uv is a vec2
 ```
 Array image:
 ```cpp
@@ -74,7 +74,7 @@ auto combined = writer.declLocale( "combined"
     , combine( map, sampler ) );
 // ...
 combined.sample( uv ); // uv is a vec3
-combined.lod( uv, miplevel ); // uv is a vec3
+combine( map, sampler ).lod( uv, miplevel ); // uv is a vec3
 ```
 Images array:
 ```cpp
@@ -90,7 +90,7 @@ auto combined = writer.declLocale( "combined"
     , combine( map[0u], sampler[0u] ) );
 // ...
 combined.sample( uv ); // uv is a vec2
-combined.lod( uv, miplevel ); // uv is a vec2
+combine( map[0u], sampler[0u] ).lod( uv, miplevel ); // uv is a vec2
 ```
 
 #### StorageImage
