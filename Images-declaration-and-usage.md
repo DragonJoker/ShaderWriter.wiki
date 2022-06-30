@@ -17,8 +17,8 @@ In addition to this, you can declare array images (GLSL's samplerArray) and imag
 - Images arrays are declared using the array variant of those functions: `ShaderWriter::declXxxImgArray`.
 
 ### Examples
-#### CombinedImage:
-Single
+#### CombinedImage
+Single:
 ```cpp
 auto map = writer.declCombinedImg< FImg2DRgba32 >( "map"
     , 0u    // binding
@@ -27,7 +27,7 @@ auto map = writer.declCombinedImg< FImg2DRgba32 >( "map"
 map.sample( uv ); // uv is a vec2
 map.lod( uv, miplevel ); // uv is a vec2
 ```
-Array image
+Array image:
 ```cpp
 auto map = writer.declCombinedImg< FImg2DArrayRgba32 >( "map"
     , 0u    // binding
@@ -36,7 +36,7 @@ auto map = writer.declCombinedImg< FImg2DArrayRgba32 >( "map"
 map.sample( uv ); // uv is a vec3
 map.lod( uv, miplevel ); // uv is a vec3
 ```
-Images array
+Images array:
 ```cpp
 auto map = writer.declCombinedImgArray< FImg2DRgba32 >( "map"
     , 0u     // binding
@@ -47,8 +47,8 @@ map[0u].sample( uv ); // uv is a vec2
 map[0u].lod( uv, miplevel ); // uv is a vec2
 ```
 
-#### SampledImage:
-Single
+#### SampledImage
+Single:
 ```cpp
 auto map = writer.declSampledImg< FImg2DRgba32 >( "map"
     , 0u    // binding
@@ -62,7 +62,7 @@ auto combined = writer.declLocale( "combined"
 combined.sample( uv ); // uv is a vec2
 combined.lod( uv, miplevel ); // uv is a vec2
 ```
-Array image
+Array image:
 ```cpp
 auto map = writer.declSampledImg< FImg2DArrayRgba32 >( "map"
     , 0u    // binding
@@ -76,7 +76,7 @@ auto combined = writer.declLocale( "combined"
 combined.sample( uv ); // uv is a vec3
 combined.lod( uv, miplevel ); // uv is a vec3
 ```
-Images array
+Images array:
 ```cpp
 auto map = writer.declSampledImgArray< FImg2DRgba32 >( "map"
     , 0u     // binding
@@ -93,8 +93,8 @@ combined.sample( uv ); // uv is a vec2
 combined.lod( uv, miplevel ); // uv is a vec2
 ```
 
-#### StorageImage:
-Single
+#### StorageImage
+Single:
 ```cpp
 auto map = writer.declStorageImg< RWFImg2DRgba32 >( "map"
     , 0u    // binding
@@ -103,7 +103,7 @@ auto map = writer.declStorageImg< RWFImg2DRgba32 >( "map"
 map.load( coord ); // coord is an ivec2
 map.store( coord ); // coord is an ivec2
 ```
-Array image
+Array image:
 ```cpp
 auto map = writer.declStorageImg< RWFImg2DArrayRgba32 >( "map"
     , 0u    // binding
@@ -112,7 +112,7 @@ auto map = writer.declStorageImg< RWFImg2DArrayRgba32 >( "map"
 map.load( coord ); // coord is an ivec3
 map.store( coord ); // coord is an ivec3
 ```
-Images array
+Images array:
 ```cpp
 auto map = writer.declStorageImgArray< RWFImg2DRgba32 >( "map"
     , 0u     // binding
