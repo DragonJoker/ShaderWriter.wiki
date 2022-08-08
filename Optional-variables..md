@@ -1,4 +1,4 @@
-ShaderWriter allows you to dclare variables that will be optional, depending on a condition you decide.  
+ShaderWriter allows you to declare variables that will be optional, depending on a condition you decide.  
 This comes through the `enabled` parameter for each `declXxx` function in `sdw::Writer`, and in all composite types (`sdw::Struct`, `sdw::Ubo`, ...).  
 By default, this parameter is set to `true`, but you can set it to a condition on your own, to be able to disable the variable on demand.  
 This will result in the variable not being written to the resulting shader, and all operations using it will also be ignored.  
@@ -44,16 +44,17 @@ auto applyGamma = writer.implementFunction< Vec3 >( "applyGamma"
 writer.implementMainT< VoidT, VoidT >( [&]( FragmentIn in
     , FragmentOut out )
     {
+        // The following line, depending on disabled variables,
+        // Won't be written to the shader, resulting in nothing written in fragOuput):
+        fragOutput = vec4( applyGamma( uboGamma, hdrColor ), 1.0_f );
+        // Hence you'll need to use a temporary variable for that purpose:
         auto hdrColor = writer.declLocale( "hdrColor"
             , mapHdr.sample( uv ).rgb() );
-        // The two following lines, depending on a disabled variables,
+        // The two following lines, depending on disabled variables,
         // won't be written in the shader
         hdrColor *= vec3( uboExposure );
         hdrColor = vec4( applyGamma( uboGamma, hdrColor ), 1.0_f );
-        // This is also why you don't want to write the following,
-        // since the full statement will be ignored
-        // (resulting in nothing written in fragOuput):
-        // fragOutput = vec4( applyGamma( uboGamma, hdrColor ), 1.0_f );
+        // Here you are sure that a value is written to fragOutput.
         fragOutput = hdrColor;
     } );
 ```
