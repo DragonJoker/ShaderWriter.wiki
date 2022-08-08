@@ -30,7 +30,7 @@ classes:
 -   `sdw::RayMissShader`
 
 Each one of them exposes the access to its built-in inputs and outputs
-(all listed in the header `ShaderWriter/CompositeTypes/Builtins.hpp`).  
+(all listed in their respective header file).  
   
 `sdw:: types`, in their constructor, need an `sdw::ShaderWriter`, an expression (`ast::Expr`) and an enabled status.  
 You will never use them directly, since the `sdw::ShaderWriter` base class exposes all necessary functions to declare all types of variables.  
@@ -45,7 +45,7 @@ If you want to set the value of `a` with something, like in the following glsl :
 a = vec3( 0.0_f, 1.0_f, 0.0_f );
 ```  
 Note the use of the custom literal suffix `_f` which builds an `sdw::Float` from the given literal.  
-You have literal suffixes for int,  uint, and double, respectively `_i`, `_u` and `_d`.  
+You have literal suffixes for bool int,  uint, and double, respectively `_b`, `_i`, `_u` and `_d`.  
   
 You can declare a local variable with an initialisation value, which allows you to not specify the template parameter :  
 ```cpp
