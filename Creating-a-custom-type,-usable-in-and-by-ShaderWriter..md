@@ -97,10 +97,10 @@ fragOutput = getLightRealColor( lights[0] );
   
 ### Use inside a Storage Buffer
 Of course, we can use it inside a storage buffer, the same way we did for uniform buffer (using `sdw::ShaderWriter::declShaderStorageBuffer`).  
-Additionally, we can use `sdw::ArraySsbo`:  
+Additionally, we can use `sdw::ArrayStorageBufferT`:  
   
 ```cpp
-// The only thing needed is to declare the ArraySsbo
+// The only thing needed is to declare the ArrayStorageBufferT
 auto lights = writer.declArrayShaderStorageBuffer< Light >( "LightsSsbo", 0u /*binding*/, 0u /*set*/ );
 
 // ...
