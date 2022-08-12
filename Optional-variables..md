@@ -17,7 +17,7 @@ auto mapHdr = writer.declCombinedImg< FImg2DRgba32 >( "mapHdr"
     , 0u ); // set
 auto uv = writer.declInput< Vec2 >( "uv"
     , 0u ); // location
-Ubo hdrConfig{ "HdrConfig"
+UniformBuffer hdrConfig{ "HdrConfig"
     , 1u              // binding
     , 0u              // set
     , isHdrEnabled }; // enabled
