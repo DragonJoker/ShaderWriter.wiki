@@ -46,7 +46,7 @@ writer.implementMainT< VoidT, VoidT >( [&]( FragmentIn in
     {
         // The following line, depending on disabled variables,
         // Won't be written to the shader, resulting in nothing written in fragOuput:
-        fragOutput = vec4( applyGamma( uboGamma, hdrColor ), 1.0_f );
+        fragOutput = vec4( applyGamma( uboGamma, mapHdr.sample( uv ).rgb() * uboExposure ), 1.0_f );
         // Hence you'll need to use a temporary variable for that purpose:
         auto hdrColor = writer.declLocale( "hdrColor"
             , mapHdr.sample( uv ).rgb() );
