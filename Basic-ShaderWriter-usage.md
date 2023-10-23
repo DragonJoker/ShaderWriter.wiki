@@ -32,7 +32,7 @@ classes:
 Each one of them exposes the access to its built-in inputs and outputs
 (all listed in their respective header file).  
   
-`sdw:: types`, in their constructor, need an `sdw::ShaderWriter`, an expression (`ast::Expr`) and an enabled status.  
+`sdw::` types, in their constructor, need an `sdw::ShaderWriter`, an expression (`ast::Expr`) and an enabled status.  
 You will never use them directly, since the `sdw::ShaderWriter` base class exposes all necessary functions to declare all types of variables.  
   
 When you want to declare a local variable with a type, say for the following glsl : `vec3 a;`, you will use:
