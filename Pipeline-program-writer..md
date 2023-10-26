@@ -22,8 +22,6 @@ Each one of them exposes the functions to create an entry point for the specific
 #### Common Data
 Here is the description of structures used in the next examples
 ```cpp
-static uint32_t const ThreadsPerWave = 32u;
-
 template< sdw::var::Flag FlagT >
 using ColourTStructT = sdw::IOStructInstanceHelperT< FlagT, "Colour"
 	, sdw::IOVec4Field< "colour", 0u > >;
@@ -31,9 +29,6 @@ template< sdw::var::Flag FlagT >
 using PosColStructT = sdw::IOStructInstanceHelperT< FlagT, "PosCol"
 	, sdw::IOVec4Field< "position", 0u >
 	, sdw::IOVec4Field< "colour", 1u > >;
-template< sdw::var::Flag FlagT >
-using PayloadStructT = sdw::IOStructInstanceHelperT< FlagT, "Payload"
-	, sdw::IOUIntArrayField< "meshletIndices", ast::type::Struct::InvalidLocation, ThreadsPerWave > >;
 
 template< sdw::var::Flag FlagT >
 struct ColourT : public ColourTStructT< FlagT >
@@ -55,63 +50,6 @@ struct PosColT : public PosColStructT< FlagT >
 		, sdw::expr::ExprPtr expr
 		, bool enabled = true )
 		: PosColStructT< FlagT >{ writer, std::move( expr ), enabled }
-	{
-	}
-
-	auto position()const { return this->template getMember< "position" >(); }
-	auto colour()const { return this->template getMember< "colour" >(); }
-};
-
-template< sdw::var::Flag FlagT >
-struct PayloadT : public PayloadStructT< FlagT >
-{
-	PayloadT( sdw::ShaderWriter & writer
-		, sdw::expr::ExprPtr expr
-		, bool enabled = true )
-		: PayloadStructT< FlagT >{ writer, std::move( expr ), enabled }
-	{
-	}
-
-	auto meshletIndices()const { return this->template getMember< "meshletIndices" >(); }
-};
-
-struct TriIndex : public sdw::StructInstanceHelperT< "TriIndex"
-	, sdw::type::MemoryLayout::eStd430
-	, sdw::U32Vec3Field< "index" > >
-{
-	TriIndex( sdw::ShaderWriter & writer
-		, sdw::expr::ExprPtr expr
-		, bool enabled = true )
-		: StructInstanceHelperT{ writer, std::move( expr ), enabled }
-	{
-	}
-
-	auto index()const { return getMember< "index" >(); }
-};
-
-struct VtxIndex : public sdw::StructInstanceHelperT< "VtxIndex"
-	, sdw::type::MemoryLayout::eStd430
-	, sdw::UIntField< "index" > >
-{
-	VtxIndex( sdw::ShaderWriter & writer
-		, sdw::expr::ExprPtr expr
-		, bool enabled = true )
-		: StructInstanceHelperT{ writer, std::move( expr ), enabled }
-	{
-	}
-
-	auto index()const { return getMember< "index" >(); }
-};
-
-struct PosCol : public sdw::StructInstanceHelperT< "PosCol"
-	, sdw::type::MemoryLayout::eStd430
-	, sdw::Vec4Field< "position" >
-	, sdw::Vec4Field< "colour" > >
-{
-	PosCol( sdw::ShaderWriter & writer
-		, sdw::expr::ExprPtr expr
-		, bool enabled = true )
-		: StructInstanceHelperT{ writer, std::move( expr ), enabled }
 	{
 	}
 
@@ -191,6 +129,69 @@ writer.implementEntryPointT< ColourT, ColourT >( [&]( sdw::FragmentInT< ColourT 
   
 #### Basic Task/Mesh/Fragment
 ```cpp
+static uint32_t const ThreadsPerWave = 32u;
+
+template< sdw::var::Flag FlagT >
+using PayloadStructT = sdw::IOStructInstanceHelperT< FlagT, "Payload"
+	, sdw::IOUIntArrayField< "meshletIndices", ast::type::Struct::InvalidLocation, ThreadsPerWave > >;
+
+template< sdw::var::Flag FlagT >
+struct PayloadT : public PayloadStructT< FlagT >
+{
+	PayloadT( sdw::ShaderWriter & writer
+		, sdw::expr::ExprPtr expr
+		, bool enabled = true )
+		: PayloadStructT< FlagT >{ writer, std::move( expr ), enabled }
+	{
+	}
+
+	auto meshletIndices()const { return this->template getMember< "meshletIndices" >(); }
+};
+
+struct TriIndex : public sdw::StructInstanceHelperT< "TriIndex"
+	, sdw::type::MemoryLayout::eStd430
+	, sdw::U32Vec3Field< "index" > >
+{
+	TriIndex( sdw::ShaderWriter & writer
+		, sdw::expr::ExprPtr expr
+		, bool enabled = true )
+		: StructInstanceHelperT{ writer, std::move( expr ), enabled }
+	{
+	}
+
+	auto index()const { return getMember< "index" >(); }
+};
+
+struct VtxIndex : public sdw::StructInstanceHelperT< "VtxIndex"
+	, sdw::type::MemoryLayout::eStd430
+	, sdw::UIntField< "index" > >
+{
+	VtxIndex( sdw::ShaderWriter & writer
+		, sdw::expr::ExprPtr expr
+		, bool enabled = true )
+		: StructInstanceHelperT{ writer, std::move( expr ), enabled }
+	{
+	}
+
+	auto index()const { return getMember< "index" >(); }
+};
+
+struct PosCol : public sdw::StructInstanceHelperT< "PosCol"
+	, sdw::type::MemoryLayout::eStd430
+	, sdw::Vec4Field< "position" >
+	, sdw::Vec4Field< "colour" > >
+{
+	PosCol( sdw::ShaderWriter & writer
+		, sdw::expr::ExprPtr expr
+		, bool enabled = true )
+		: StructInstanceHelperT{ writer, std::move( expr ), enabled }
+	{
+	}
+
+	auto position()const { return this->template getMember< "position" >(); }
+	auto colour()const { return this->template getMember< "colour" >(); }
+};
+
 sdw::ModernGraphicsWriter writer{ &testCounts.allocator };
 
 auto ModelUbo = writer.declUniformBuffer( "ModelUbo", 1u, 0u );
