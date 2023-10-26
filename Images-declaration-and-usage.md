@@ -1,9 +1,9 @@
 ### Table of Contents
 1. [Description](#description)
 2. [Examples](#examples)
-2. a. [CombinedImage](#combinedimage)
-2. b. [SampledImage](#sampledimage)
-2. c. [StorageImage](#storageimage)
+    * [CombinedImage](#combinedimage)
+    * [SampledImage](#sampledimage)
+    * [StorageImage](#storageimage)
 
 ### Description
 ShaderWriter follows the SPIR-V (and HLSL) model for images, and provides three image types:
