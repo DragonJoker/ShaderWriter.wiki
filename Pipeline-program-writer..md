@@ -177,10 +177,10 @@ struct Meshlet : public sdw::StructInstanceHelperT< "Meshlet"
 	{
 	}
 	
-	auto vertCount()const { getMember< "vertCount" >(); }
-	auto vertOffset()const { getMember< "vertOffset" >(); }
-	auto primCount()const { getMember< "primCount" >(); }
-	auto primOffset()const { getMember< "primOffset" >(); }
+	auto vertCount()const { return getMember< "vertCount" >(); }
+	auto vertOffset()const { return getMember< "vertOffset" >(); }
+	auto primCount()const { return getMember< "primCount" >(); }
+	auto primOffset()const { return getMember< "primOffset" >(); }
 };
 
 struct TriIndex : public sdw::StructInstanceHelperT< "TriIndex"
