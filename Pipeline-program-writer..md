@@ -223,8 +223,8 @@ struct PosCol : public sdw::StructInstanceHelperT< "PosCol"
 	{
 	}
 
-	auto position()const { return this->template getMember< "position" >(); }
-	auto colour()const { return this->template getMember< "colour" >(); }
+	auto position()const { return getMember< "position" >(); }
+	auto colour()const { return getMember< "colour" >(); }
 };
 
 sdw::ModernGraphicsWriter writer{ &testCounts.allocator };
