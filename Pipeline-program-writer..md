@@ -129,6 +129,7 @@ writer.implementEntryPointT< ColourT, ColourT >( [&]( sdw::FragmentInT< ColourT 
   
 #### Basic Task/Mesh/Fragment
 ```cpp
+// Structures
 static uint32_t const ThreadsPerWave = 32u;
 
 template< sdw::var::Flag FlagT >
@@ -146,6 +147,40 @@ struct PayloadT : public PayloadStructT< FlagT >
 	}
 
 	auto meshletIndices()const { return this->template getMember< "meshletIndices" >(); }
+};
+
+struct CullData : public sdw::StructInstanceHelperT< "CullData"
+	, std::type::MemoryLayout::eStd430
+	, sdw::Vec4Field< "boundingSphere" > >
+{
+	CullData( sdw::ShaderWriter & writer
+		, sdw::expr::ExprPtr expr
+		, bool enabled = true )
+		: StructInstanceHelperT{ writer, std::move( expr ), enabled }
+	{
+	}
+
+	auto boundingSphere()const { return getMember< "boundingSphere" >(); }
+};
+
+struct Meshlet : public sdw::StructInstanceHelperT< "Meshlet"
+	, sdw::type::MemoryLayout::eStd430
+	, sdw::UIntField< "vertCount" >
+	, sdw::UIntField< "vertOffset" >
+	, sdw::UIntField< "primCount" >
+	, sdw::UIntField< "primOffset" > >
+{
+	Meshlet( sdw::ShaderWriter & writer
+		, sdw::expr::ExprPtr expr
+		, bool enabled = true )
+		: StructInstanceHelperT{ writer, std::move( expr ), enabled }
+	{
+	}
+	
+	auto vertCount()const { getMember< "vertCount" >(); }
+	auto vertOffset()const { getMember< "vertOffset" >(); }
+	auto primCount()const { getMember< "primCount" >(); }
+	auto primOffset()const { getMember< "primOffset" >(); }
 };
 
 struct TriIndex : public sdw::StructInstanceHelperT< "TriIndex"
