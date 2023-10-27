@@ -23,7 +23,7 @@ Each one of them exposes the functions to create an entry point for the specific
 Here is the description of structures used in the next examples
 ```cpp
 template< sdw::var::Flag FlagT >
-using ColourTStructT = sdw::IOStructInstanceHelperT< FlagT, "Colour"
+using ColourStructT = sdw::IOStructInstanceHelperT< FlagT, "Colour"
 	, sdw::IOVec4Field< "colour", 0u > >;
 template< sdw::var::Flag FlagT >
 using PosColStructT = sdw::IOStructInstanceHelperT< FlagT, "PosCol"
@@ -31,12 +31,12 @@ using PosColStructT = sdw::IOStructInstanceHelperT< FlagT, "PosCol"
 	, sdw::IOVec4Field< "colour", 1u > >;
 
 template< sdw::var::Flag FlagT >
-struct ColourT : public ColourTStructT< FlagT >
+struct ColourT : public ColourStructT< FlagT >
 {
 	ColourT( sdw::ShaderWriter & writer
 		, sdw::expr::ExprPtr expr
 		, bool enabled = true )
-		: ColourTStructT< FlagT >{ writer, std::move( expr ), enabled }
+		: ColourStructT< FlagT >{ writer, std::move( expr ), enabled }
 	{
 	}
 
