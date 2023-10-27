@@ -247,7 +247,7 @@ writer.implementEntryPointT< PayloadT >( SDW_MeshLocalSize( ThreadsPerWave, 1u, 
 		}
 		FI;
 
-		writer.dispatchMesh( SDW_MeshLocalSize( tasks, 1_u, 1_u ), payload );
+		payload.dispatchMesh( SDW_MeshLocalSize( tasks, 1_u, 1_u ) );
 	} );
 
 // Mesh Shader
