@@ -16,7 +16,7 @@ Since version 2.7.0, it is also possible to write a full program with an entry p
     From this writer, you can't write other rasterizer stages.
 - `sdw::RayTraceWriter`, for ray trace stages (ray generation, intersection, miss, closest hit, any hit, and callable)
   
-Each one of them exposes the functions to create an entry point for the specific stages, all names `implementEntryPoint(T)`, and the parameters tell what kind of stage is written.
+Each one of them exposes the functions to create an entry point for the specific stages, all named `implementEntryPoint(T)`, and the parameters tell what kind of stage is written.
 
 ### Examples
 #### Common Data
