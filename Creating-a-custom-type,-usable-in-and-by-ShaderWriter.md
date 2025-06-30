@@ -47,20 +47,20 @@ Lets see the declaration of our brand new Light shader structure:
 
 namespace shader
 {
-	struct Light
-		: public sdw::StructInstanceHelperT< "Light" // The structure name
-			, ast::type::MemoryLayout::eStd140 // Its memory layout
-			, sdw::StructFieldT< sdw::Vec4, "colorIntensity" > > // And its fields (of course, you can have more than one).
-	{
-		Light( sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled )
-			: StructInstanceHelperT{ writer, std::move( expr ), enabled }
-		{
-		}
+    struct Light
+        : public sdw::StructInstanceHelperT< "Light" // The structure name
+            , ast::type::MemoryLayout::eStd140 // Its memory layout
+            , sdw::StructFieldT< sdw::Vec4, "colorIntensity" > > // And its fields (of course, you can have more than one).
+    {
+        Light( sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled )
+            : StructInstanceHelperT{ writer, std::move( expr ), enabled }
+        {
+        }
 
-		auto colorIntensity() { return getMember< "colorIntensity" >(); }
-		auto color() { return colorIntensity().xyz(); }
-		auto intensity() { return colorIntensity().w(); }
-	};
+        auto colorIntensity() { return getMember< "colorIntensity" >(); }
+        auto color() { return colorIntensity().xyz(); }
+        auto intensity() { return colorIntensity().w(); }
+    };
 
     // Useful macro for parameter types definitions.
     Writer_Parameter( Light );
