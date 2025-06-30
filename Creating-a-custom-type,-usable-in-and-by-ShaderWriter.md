@@ -47,15 +47,13 @@ Lets see the declaration of our brand new Light shader structure:
 
 namespace shader
 {
+    using LightStruct = sdw::StructInstanceHelperT< "Light" // The structure name
+        , sdw::type::MemoryLayout::eStd140 // Its memory layout
+        , sdw::StructFieldT< sdw::Vec4, "colorIntensity" > >; // And its fields (of course, you can have more than one).
     struct Light
-        : public sdw::StructInstanceHelperT< "Light" // The structure name
-            , ast::type::MemoryLayout::eStd140 // Its memory layout
-            , sdw::StructFieldT< sdw::Vec4, "colorIntensity" > > // And its fields (of course, you can have more than one).
+        : public LightStruct
     {
-        Light( sdw::ShaderWriter & writer, ast::expr::ExprPtr expr, bool enabled )
-            : StructInstanceHelperT{ writer, std::move( expr ), enabled }
-        {
-        }
+        using LightStruct::LightStruct;
 
         auto colorIntensity() { return getMember< "colorIntensity" >(); }
         auto color() { return colorIntensity().xyz(); }
