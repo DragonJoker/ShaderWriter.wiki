@@ -41,7 +41,7 @@ All those steps can be bypassed, using the helper `sdw::StructInstanceHelperT`, 
 Lets see the declaration of our brand new Light shader structure:  
   
 ```cpp
-#include <ShaderWriter/CompositeTypes/StructInstance.hpp>
+#include <ShaderWriter/CompositeTypes/StructInstanceHelper.hpp>
 #include <ShaderWriter/BaseTypes/Float.hpp>
 #include <ShaderWriter/VecTypes/Vec3.hpp>
 
